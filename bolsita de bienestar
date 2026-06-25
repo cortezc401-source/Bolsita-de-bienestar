@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Bolsita de Bienestar</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #f5f0e8;
+    font-family: 'Lato', sans-serif;
+    min-height: 100vh;
+    padding: 20px 16px 40px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    text-align: center;
+    font-size: 1.8rem;
+    color: #4a3f35;
+    margin-bottom: 4px;
+  }
+
+  .subtitle {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #8a7a6a;
+    margin-bottom: 24px;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+
+  .fecha {
+    text-align: center;
+    font-size: 0.78rem;
+    color: #a09080;
+    margin-bottom: 20px;
+    text-transform: capitalize;
+  }
+
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 480px;
+    margin: 0 auto 24px;
+  }
+
+  .card {
+    background: white;
+    border-radius: 14px;
+    padding: 18px 16px 14px;
+    border-left: 5px solid;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    position: relative;
+    transition: transform 0.15s;
+  }
+
+  .card:active { transform: scale(0.98); }
+
+  .card .cat {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .card .txt {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: #3a3028;
+    line-height: 1.55;
+  }
+
+  .card .check {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+    background: white;
+  }
+
+  .card.done { opacity: 0.6; }
+  .card.done .check { background: #7aaa7a; border-color: #7aaa7a; color: white; }
+  .card.done .txt { text-decoration: line-through; color: #999; }
+
+  .btn {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 14px;
+    background: #4a3f35;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn:hover { background: #6b5e52; }
+
+  .btn-secondary {
+    background: transparent;
+    color: #8a7a6a;
+    border: 1.5px solid #c8bfb0;
+    margin-top: 10px;
+    font-weight: 400;
+  }
+
+  .btn-secondary:hover { background: #ede7da; }
+
+  .historial {
+    max-width: 480px;
+    margin: 28px auto 0;
+    font-size: 0.75rem;
+    color: #a09080;
+    text-align: center;
+  }
+
+  .racha {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #6b5e52;
+    margin-bottom: 20px;
+    background: #ede7da;
+    border-radius: 8px;
+    padding: 8px 16px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* colores */
+  .serotonina  { border-color: #e8a838; } .serotonina .cat  { color: #e8a838; }
+  .melatonina  { border-color: #7b6fa8; } .melatonina .cat  { color: #7b6fa8; }
+  .cortisol    { border-color: #5a9e8f; } .cortisol .cat    { color: #5a9e8f; }
+  .dopamina    { border-color: #e07060; } .dopamina .cat    { color: #e07060; }
+  .oxitocina   { border-color: #d4748a; } .oxitocina .cat   { color: #d4748a; }
+  .escritura   { border-color: #7aaa7a; } .escritura .cat   { color: #7aaa7a; }
+  .sensorial   { border-color: #8ab8d8; } .sensorial .cat   { color: #8ab8d8; }
+  .cuerpo      { border-color: #c89a60; } .cuerpo .cat      { color: #c89a60; }
+  .paz         { border-color: #6ab6a0; } .paz .cat         { color: #6ab6a0; }
+  .seguridad   { border-color: #d4953a; } .seguridad .cat   { color: #d4953a; }
+  .amorcuerpo  { border-color: #e07890; } .amorcuerpo .cat  { color: #e07890; }
+  .amoralma    { border-color: #9a7ab8; } .amoralma .cat    { color: #9a7ab8; }
+  .integracion { border-color: #b07ab8; } .integracion .cat { color: #b07ab8; }
+  .ejercicio   { border-color: #e06830; } .ejercicio .cat   { color: #e06830; }
+  .naturaleza  { border-color: #5a8a5a; } .naturaleza .cat  { color: #5a8a5a; }
+  .experiencia { border-color: #7090c8; } .experiencia .cat { color: #7090c8; }
+  .historia    { border-color: #a06840; } .historia .cat    { color: #a06840; }
+  .creatividad { border-color: #c060a0; } .creatividad .cat { color: #c060a0; }
+  .belleza     { border-color: #d4a0b0; } .belleza .cat     { color: #d4a0b0; }
+</style>
+</head>
+<body>
+
+<h1>Mi Bolsita de Bienestar</h1>
+<p class="subtitle">Tu momento del dia</p>
+
+<div class="fecha" id="fecha"></div>
+<div class="racha" id="racha"></div>
+
+<div class="cards" id="cards"></div>
+
+<button class="btn" id="btnNuevas">Sacar 4 papelitos de hoy</button>
+<button class="btn btn-secondary" id="btnReset">Nuevo dia</button>
+
+<div class="historial" id="historial"></div>
+
+<script>
+const ACTIVIDADES = {
+  escritura: [
+    "Escribi una sola oracion sobre Maria hoy. Solo una.",
+    "Abri tu novela y lee un parrafo al azar sin corregir nada",
+    "Escribi como suena la voz de un personaje de tu novela en tu cabeza",
+    "Agrega una etimologia nueva al diccionario. Solo una.",
+    "Describe en tres lineas la escena de los girasoles como si se la contaras a alguien",
+    "Escribi el primer recuerdo de Maria que se te venga a la mente ahora",
+    "Busca una etimologia medica que no sepas y agregarla al diccionario",
+    "Escribi una linea de dialogo entre el narrador y Maria",
+    "Describe en pocas palabras el clima de una escena de tu novela",
+    "Escribi sin corregir durante 5 minutos sobre cualquier cosa relacionada con la novela",
+    "Lee en voz alta un parrafo de tu novela y escuchate",
+    "Escribi como se siente el narrador cuando Maria lo llama Demonio por primera vez",
+    "Anota tres palabras que describan la atmosfera de tu novela",
+    "Busca la etimologia de una palabra medica que uses seguido",
+    "Escribi la escena de la abuela y los girasoles tal como la ves en tu cabeza, sin corregir",
+    "Pensa en el siguiente capitulo que necesitas escribir y anota una sola idea",
+    "Describe fisicamente a Maria en tres oraciones",
+    "Escribi algo que el narrador nunca le diria a Maria pero piensa",
+  ],
+  ejercicio: [
+    "5 minutos de estiramiento de cuello y hombros ahora",
+    "Toma las pesas y haz 3 series de lo que puedas, aunque sean 5 repeticiones",
+    "Camina 10 minutos a paso rapido adentro o afuera",
+    "Haz 10 sentadillas lentas mientras esperas que hierva el agua",
+    "Estira la espalda baja: rodillas al pecho acostada, 2 minutos",
+    "3 series de biceps con las pesas, las que puedas",
+    "Caminata de 15 minutos sin apuro, solo mover el cuerpo",
+    "Estiramiento completo de 10 minutos, de arriba hacia abajo",
+    "Haz 3 series de triceps con las pesas",
+    "20 elevaciones de talones de pie, para activar la circulacion",
+    "Toma las pesas y haz el ejercicio que mas te guste, durante 5 minutos",
+    "Haz 5 minutos de movilidad de caderas y cintura, suave",
+    "3 series de hombros con las pesas",
+    "Haz una plancha, el tiempo que puedas aunque sean 10 segundos",
+    "Estiramiento de piernas: 2 minutos cada lado",
+    "Sube y baja escaleras 5 veces si tenes, o camina rapido por la casa 5 minutos",
+  ],
+  sensorial: [
+    "Envolverte en una manta y quedarte quieta 10 minutos",
+    "Oler algo que te guste: una vela, una crema, una fruta",
+    "Poner las manos bajo agua tibia por 3 minutos",
+    "Escuchar silencio real por 5 minutos",
+    "Caminar descalza en casa o en el pasto",
+    "Prepararte una bebida caliente y tomarla despacio sintiendo el calor en las manos",
+    "Tocar diferentes texturas en tu casa y quedarte con la que mas te guste",
+    "Cerrar los ojos y escuchar todos los sonidos del ambiente por 3 minutos",
+    "Oler algo que te recuerde a la infancia",
+    "Darte un automasaje en las manos por 5 minutos",
+  ],
+  naturaleza: [
+    "Sentarte afuera y mirar el cielo durante 5 minutos",
+    "Observar una planta o flor de cerca por 3 minutos como si nunca la hubieras visto",
+    "Salir y sentir el aire en la cara por 5 minutos con los ojos cerrados",
+    "Mirar como cae la luz del sol en algun lugar de tu casa",
+    "Escuchar pajaros o sonidos del exterior por 5 minutos",
+    "Tocar la tierra, el pasto o una planta con las manos",
+    "Mirar el cielo nocturno por 5 minutos",
+    "Sentarte cerca de una ventana y observar que pasa afuera sin hacer nada mas",
+    "Regar una planta o cuidar algo vivo",
+    "Observar las nubes durante 5 minutos y dejar que la mente vague",
+  ],
+  experiencia: [
+    "Proba un te o infusion que nunca hayas tomado",
+    "Escucha un genero de musica que normalmente no escuchas, solo 10 minutos",
+    "Lee el primer parrafo de un libro que nunca abriste",
+    "Camina por un camino diferente al de siempre aunque sea una cuadra",
+    "Mira un documental corto sobre algo que no sabes nada",
+    "Proba cocinar con un ingrediente que nunca usaste",
+    "Escucha un podcast de un tema que no conoces",
+    "Escribi con la mano no dominante durante 2 minutos",
+    "Cambia el orden de algo que haces siempre igual",
+    "Busca una palabra en otro idioma que no tenga traduccion exacta al espanol",
+    "Mira el amanecer o el atardecer aunque sea por la ventana",
+    "Proba comer algo con los ojos cerrados y adivinar los sabores",
+    "Escucha una cancion en un idioma que no entiendes y dejate llevar",
+    "Reorganiza un rincon pequeno de tu casa de una forma diferente",
+  ],
+  historia: [
+    "Lee 10 minutos sobre algo del peronismo que no sepas bien",
+    "Busca una anecdota desconocida de San Martin o Guemes",
+    "Investiga que estaba pasando en Argentina el dia que naciste",
+    "Lee sobre una mujer importante de la historia argentina que no sea tan conocida",
+    "Busca una foto historica argentina y observala durante 3 minutos",
+    "Investiga el origen de una palabra o expresion tipica argentina",
+    "Lee sobre un caudillo provincial que no conozcas bien",
+    "Busca que musica escuchaban en la epoca de la Revolucion de Mayo",
+    "Investiga como era la vida cotidiana en Argentina en los anos 40",
+    "Lee sobre un momento de la historia que conecte con algo de tu novela",
+  ],
+  creatividad: [
+    "Garabatea algo sin objetivo durante 5 minutos",
+    "Dibuja un retrato rapido de alguien con birome, sin borrar nada",
+    "Mezcla dos colores que tengas en casa y mira que sale",
+    "Haz un collage rapido con revistas o papeles viejos",
+    "Dibuja la escena de los girasoles de tu novela, aunque sea simple",
+    "Toma una foto de algo cotidiano buscando que sea bella",
+    "Dibuja de memoria la cara del viejito coreano",
+    "Coloreá algo: una mandala impresa, un dibujo, lo que tengas",
+    "Pinta con cafe en una hoja blanca, solo experimentando",
+    "Dibuja algo que veas por tu ventana ahora mismo",
+    "Haz un boceto rapido de como imaginás a Maria",
+    "Crea un patron repetitivo con birome, que sea tuyo",
+  ],
+  paz: [
+    "Prender una vela y mirar la llama en silencio por 5 minutos",
+    "Hacer una sola cosa a la vez hoy, sin multitasking, aunque sea 30 minutos",
+    "Perdonarte mentalmente por algo pequeno que todavia cargas",
+    "Repetirte en voz baja tres veces: Estoy haciendo lo que puedo y es suficiente",
+    "Mirar por la ventana sin proposito durante 5 minutos",
+    "Soltar conscientemente una preocupacion que no podes resolver hoy",
+    "Sentarte en silencio 5 minutos sin resolver nada de nadie",
+    "Respiracion lenta: 4 segundos inhalar, 6 exhalar, durante 3 minutos",
+  ],
+  seguridad: [
+    "Escribir 3 cosas que haces bien, aunque parezcan pequenas",
+    "Recordar una situacion dificil que superaste y reconocerte por eso",
+    "Decirte frente al espejo una cosa que admiras de vos misma",
+    "Escribir una decision que tomaste bien esta semana",
+    "Identificar una cosa en la que sos experta y pensarla con orgullo",
+    "Escribir: Lo que siento es valido, y leerlo en voz alta",
+    "Hacer algo hoy exactamente como vos queres, sin adaptarte a nadie",
+    "Recordar que sobreviviste cosas muy dificiles y hoy sigues aca",
+  ],
+  amorcuerpo: [
+    "Hidratarte la cara o las manos con crema despacio",
+    "Mirarte las manos y agradecerles todo lo que hacen cada dia",
+    "Darte un bano o ducha sin apuro, solo sintiendo el agua",
+    "Ponerte ropa comoda que te guste aunque no salgas",
+    "Prepararte una comida bonita, bien presentada, solo para vos",
+    "Agradecer a una parte de tu cuerpo que suele pasar desapercibida",
+    "Poner una mano en el pecho, sentir tu corazon latir y quedarte asi un minuto",
+    "Escuchar lo que tu cuerpo pide ahora mismo y darselo",
+  ],
+  amoralma: [
+    "Escribir algo que te gustaria que alguien te dijera, y decirtelo vos misma",
+    "Pensar en algo que te ilusionaba de nina y conectar con esa version tuya",
+    "Darte permiso de no estar bien hoy, sin culpa ni explicaciones",
+    "Escribir una carta corta a tu yo del futuro",
+    "Recordar un momento en que te sentiste completamente vos misma",
+    "Hacer algo solo porque te da placer, sin que sea util para nadie mas",
+    "Preguntarte: que necesito hoy, y escuchar sin juzgar",
+    "Leer o escuchar algo que te inspire: una historia, un poema",
+  ],
+  belleza: [
+    "Hacerte un peinado diferente aunque no salgas",
+    "Ponerte un perfume o crema que te guste solo porque si",
+    "Pintarte las unas aunque sea de un color simple",
+    "Hacerte una mascarilla facial casera: miel, yogur o avena",
+    "Darte un bano con sales o algun producto especial",
+    "Cepillarte el cabello despacio, como un ritual",
+    "Ponerte la ropa que mas te guste de tu placard",
+    "Hacerte un masaje en el cuero cabelludo por 5 minutos",
+  ],
+  serotonina: [
+    "Tomar el cafe o te afuera durante 10 minutos",
+    "Ponerte musica que te guste mientras haces algo rutinario",
+    "Ver un video corto que te haga reir genuinamente",
+    "Salir a caminar 15 minutos sin destino",
+    "Buscar una cancion que no escuchabas hace tiempo y escucharla completa",
+    "Abrirte de brazos frente al sol por 5 minutos con ojos cerrados",
+    "Bailar sola en casa una cancion completa",
+  ],
+  oxitocina: [
+    "Dar un abrazo largo de al menos 20 segundos",
+    "Escribirle un mensaje corto a alguien que queres",
+    "Sentarte con tu hijo en silencio, solo acompanandolo",
+    "Mirar fotos que te generen ternura o buenos recuerdos",
+    "Acariciar algo suave: una mascota, una tela, lo que tengas cerca",
+  ],
+};
+
+const CAT_INFO = {
+  escritura:   { label: "Escritura y novelas", cls: "escritura" },
+  ejercicio:   { label: "Ejercicio", cls: "ejercicio" },
+  sensorial:   { label: "Sensorial", cls: "sensorial" },
+  naturaleza:  { label: "Naturaleza", cls: "naturaleza" },
+  experiencia: { label: "Experiencia nueva", cls: "experiencia" },
+  historia:    { label: "Historia", cls: "historia" },
+  creatividad: { label: "Creatividad", cls: "creatividad" },
+  paz:         { label: "Paz interior", cls: "paz" },
+  seguridad:   { label: "Seguridad", cls: "seguridad" },
+  amorcuerpo:  { label: "Amor al cuerpo", cls: "amorcuerpo" },
+  amoralma:    { label: "Amor al alma", cls: "amoralma" },
+  belleza:     { label: "Belleza y cuidado", cls: "belleza" },
+  serotonina:  { label: "Serotonina", cls: "serotonina" },
+  oxitocina:   { label: "Oxitocina", cls: "oxitocina" },
+};
+
+const OTRAS_CATS = ["sensorial","naturaleza","experiencia","historia","creatividad","paz","seguridad","amorcuerpo","amoralma","belleza","serotonina","oxitocina"];
+
+function hoy() {
+  return new Date().toISOString().slice(0,10);
+}
+
+function cargar() {
+  try { return JSON.parse(localStorage.getItem('bolsita') || '{}'); } catch(e) { return {}; }
+}
+
+function guardar(data) {
+  localStorage.setItem('bolsita', JSON.stringify(data));
+}
+
+function rand(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function pickActividad(cat, usadas) {
+  const disponibles = ACTIVIDADES[cat].filter(a => !usadas.includes(a));
+  const pool = disponibles.length > 0 ? disponibles : ACTIVIDADES[cat];
+  return rand(pool);
+}
+
+function generarCuatro(data) {
+  const usadas = data.historial || [];
+  const hoyUsadas = [];
+
+  // 1 escritura
+  const e = pickActividad('escritura', usadas);
+  hoyUsadas.push({ cat: 'escritura', txt: e });
+
+  // 1 ejercicio
+  const ej = pickActividad('ejercicio', usadas);
+  hoyUsadas.push({ cat: 'ejercicio', txt: ej });
+
+  // 2 otras categorias diferentes
+  const shuffled = [...OTRAS_CATS].sort(() => Math.random() - 0.5);
+  let count = 0;
+  for (let c of shuffled) {
+    if (count >= 2) break;
+    const a = pickActividad(c, usadas);
+    hoyUsadas.push({ cat: c, txt: a });
+    count++;
+  }
+
+  return hoyUsadas;
+}
+
+function mostrarFecha() {
+  const d = new Date();
+  const opts = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  document.getElementById('fecha').textContent = d.toLocaleDateString('es-AR', opts);
+}
+
+function mostrarRacha(data) {
+  const dias = data.diasCompletados || 0;
+  const emojis = dias === 0 ? '' : dias < 3 ? '🌱' : dias < 7 ? '🌿' : dias < 14 ? '🌸' : '🌺';
+  document.getElementById('racha').textContent = dias === 0
+    ? 'Empeza tu primer dia'
+    : `${emojis} Llevas ${dias} dia${dias > 1 ? 's' : ''} con la bolsita`;
+}
+
+function renderCards(actividades, completadas) {
+  const container = document.getElementById('cards');
+  container.innerHTML = '';
+  actividades.forEach((a, i) => {
+    const info = CAT_INFO[a.cat];
+    const done = completadas.includes(i);
+    const div = document.createElement('div');
+    div.className = `card ${info.cls}${done ? ' done' : ''}`;
+    div.innerHTML = `
+      <div class="cat">${info.label}</div>
+      <div class="txt">${a.txt}</div>
+      <div class="check" data-i="${i}">${done ? '✓' : ''}</div>
+    `;
+    div.querySelector('.check').addEventListener('click', () => toggleDone(i));
+    container.appendChild(div);
+  });
+}
+
+function toggleDone(i) {
+  const data = cargar();
+  const comp = data.hoyCompletadas || [];
+  const idx = comp.indexOf(i);
+  if (idx === -1) comp.push(i); else comp.splice(idx, 1);
+  data.hoyCompletadas = comp;
+
+  // Si completo las 4, sumar dia
+  if (comp.length >= 4 && !data.diaContado) {
+    data.diasCompletados = (data.diasCompletados || 0) + 1;
+    data.diaContado = true;
+  }
+  guardar(data);
+  renderCards(data.hoyActividades, comp);
+  mostrarRacha(data);
+}
+
+function nuevasDeDia() {
+  let data = cargar();
+  const actividades = generarCuatro(data);
+  const nuevasTextos = actividades.map(a => a.txt);
+  data.hoyActividades = actividades;
+  data.hoyCompletadas = [];
+  data.diaContado = false;
+  data.historial = [...(data.historial || []), ...nuevasTextos].slice(-200);
+  data.fechaHoy = hoy();
+  guardar(data);
+  renderCards(actividades, []);
+  mostrarRacha(data);
+  document.getElementById('btnNuevas').style.display = 'none';
+}
+
+function init() {
+  mostrarFecha();
+  const data = cargar();
+  mostrarRacha(data);
+
+  if (data.hoyActividades && data.hoyActividades.length > 0) {
+    document.getElementById('btnNuevas').style.display = 'none';
+    renderCards(data.hoyActividades, data.hoyCompletadas || []);
+  }
+
+  document.getElementById('btnNuevas').addEventListener('click', nuevasDeDia);
+  document.getElementById('btnReset').addEventListener('click', () => {
+    if (confirm('Esto borrara las actividades de hoy para empezar de nuevo. Continuar?')) {
+      let data = cargar();
+      data.hoyActividades = [];
+      data.hoyCompletadas = [];
+      data.diaContado = false;
+      guardar(data);
+      document.getElementById('cards').innerHTML = '';
+      document.getElementById('btnNuevas').style.display = 'block';
+    }
+  });
+}
+
+init();
+</script>
+</body>
+</html>
